@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Document } from "@/components/site/Document";
+import { ClosingCta } from "@/components/site/ClosingCta";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { site } from "@/content/site";
-import { getNav } from "@/lib/site";
+import { getNav, getSite } from "@/lib/site";
 import "./globals.css";
 
 const nav = getNav("en");
@@ -38,6 +39,7 @@ export default function GlobalNotFound() {
             {t.back}
           </Button>
         </section>
+        <ClosingCta site={getSite("en")} />
       </main>
       <Footer nav={nav} />
     </Document>
